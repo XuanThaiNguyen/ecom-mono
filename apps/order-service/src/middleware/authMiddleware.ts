@@ -13,7 +13,8 @@ export const shouldBeUser = async (
 ) => {
   const { userId } = Clerk.getAuth(request);
   if (!userId) {
-    return reply.send({ message: "Your are not logged in!" });
+    return reply.status(401).send({ message: "You are not logged in!" });
   }
+
   request.userId = userId;
 };
